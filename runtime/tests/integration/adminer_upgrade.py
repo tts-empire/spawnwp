@@ -125,7 +125,7 @@ def main():
         response=browser.open(url,urllib.parse.urlencode(fields).encode(),timeout=15)
         html=response.read()
         check('bridge login fields authenticate to MariaDB',b'Logout' in html or b'Log out' in html)
-        check('HTTP application reports 6.3.0',b'6.3.0' in html)
+        check('HTTP application reports 6.3.4',b'6.3.4' in html)
         return browser,response.url
     try:
         text=(RUNTIME/'compose.yaml').read_text()
@@ -141,13 +141,19 @@ def main():
         check('legacy image starts',images.image_details(old)['adminer_version'].startswith('5.'))
         Path(root/'image-state').mkdir()
         (root/'image-state/adminer.json').write_text(json.dumps({'reference':OLD,'php_full_version':'8.4.27'}))
-        try:images.update(root,'adminer')
-        except RuntimeError:check('old prepared state requests new preparation')
-        else:raise AssertionError('old candidate accepted')
+        check('stale preparation falls back to release', images.candidate(root,'adminer') == images.ADMINER_BASELINE)
+        # Exercise the actual button path with no valid preparation.
+        direct = images.update(root, 'adminer')
+        check('release default works without preparation', direct['adminer_version'] == '6.3.4')
+        previous = 'adminer:6.3.0@sha256:3a07decd833c2375ea749aa8018250c1db4859a78bd55354f797bfb591733233'
+        env = (root/'.env').read_text()
+        images.write_atomic(root/'.env', images.replace_env(env, 'ADMINER_IMAGE_REF', previous))
+        call('up','-d','--no-deps','--force-recreate','--wait','adminer')
+        check('previous release baseline', images.image_details(info('adminer')['Image'])['adminer_version'] == '6.3.0')
         # Production preparation follows series 6; release acceptance fixes the baseline tag.
-        with mock.patch.object(images,'ADMINER_REFRESH_TAG','adminer:6.3.0'):
+        with mock.patch.object(images,'ADMINER_REFRESH_TAG','adminer:6.3.4'):
             prepared=images.prepare_adminer()
-        check('candidate is immutable Adminer 6.3.0',prepared['adminer_version']=='6.3.0' and '@sha256:' in prepared['reference'])
+        check('candidate is immutable Adminer 6.3.4',prepared['adminer_version']=='6.3.4' and '@sha256:' in prepared['reference'])
         result=images.update(root,'adminer')
         check('legacy Compose applies candidate',result['status']=='patched' and info('adminer')['Image']==prepared['image_id'])
         check('database container is unchanged',info('db')['Id']==db['Id'] and info('db')['State']['StartedAt']==db['State']['StartedAt'])
@@ -161,10 +167,10 @@ def main():
         images.write_atomic(root/'.env',images.replace_env(env,'ADMINER_IMAGE_REF',OLD))
         call('up','-d','--no-deps','--force-recreate','--wait','adminer')
         real_ready=images.ready;attempts=[]
-        def fail_once(*args):
+        def fail_once(*args, **kwargs):
             attempts.append(True)
             if len(attempts)==1:raise RuntimeError('Injected HTTP readiness failure')
-            return real_ready(*args)
+            return real_ready(*args, **kwargs)
         with mock.patch.object(images,'ready',side_effect=fail_once):
             try:images.update(root,'adminer')
             except RuntimeError:pass

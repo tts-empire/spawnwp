@@ -1082,6 +1082,21 @@ function updateClock() {
   });
 }
 
+const adminerUpdating = new Set();
+const adminerFailed = new Set();
+
+function adminerButton(p) {
+  const busy = adminerUpdating.has(p.name);
+  const label = busy ? 'Updating…' : p.adminer_update_pending ? 'Selected for next start'
+    : p.adminer_update_available ? (adminerFailed.has(p.name) ? 'Retry update' : 'Update Adminer')
+    : p.adminer_security_status === 'patched' && p.adminer_php_security_status === 'patched'
+      ? '✓ Up to date' : 'Review in System';
+  const disabled = busy || !p.adminer_update_available;
+  return `<button class="btn-neutral btn-sm sensitive" ${disabled ? 'disabled' : ''}
+    title="Adminer ${esc(p.adminer_target_version)} · ${esc(p.name)}"
+    onclick="updateAdminer('${p.name}')">${label}</button>`;
+}
+
 function renderTop(p) {
   const overallOk = p.containers.length > 0 && p.containers.every(c => healthClass(c.health) === 'green' || (!c.health && statusClass(c.status) === 'green'));
   const overallClass = overallOk ? 'green' : (p.containers.length === 0 ? 'gray' : 'red');
@@ -1100,6 +1115,7 @@ function renderTop(p) {
         <div class="metric-bar"><div class="metric-fill" id="bar-${id}"></div></div>
       </td>
       <td class="svc-actions">
+        ${c.name === 'adminer' ? adminerButton(p) : ''}
         <button class="icon-btn sensitive" title="Restart ${esc(c.name)}" onclick="runAction('${p.name}','restart','${esc(c.name)}')">↺</button>
         <button class="icon-btn" title="Logs ${esc(c.name)}" onclick="runAction('${p.name}','logs','${esc(c.name)}')">▤</button>
       </td>
@@ -1132,12 +1148,13 @@ function renderTop(p) {
       <span class="card-badges">${groupChip(p)}${expiryBadge(p)}<span class="badge badge-${overallClass}"><span class="dot"></span>${overallLabel}</span></span>
     </div>
     ${table}
+    ${p.adminer_security_status === 'vulnerable' && !p.adminer_update_pending ? `<div class="blueprint-warning">Adminer security update required. Minimum version ${esc(p.adminer_minimum_fixed)}.</div>` : ''}
     <p class="card-meta">Adminer ${esc(p.adminer_version || 'unknown')} · PHP ${esc(p.adminer_php_full_version || 'unknown')}</p>
     <div class="actions">
       <button class="btn-success btn-sm sensitive" onclick="runAction('${p.name}','up')">▶ Up</button>
       <button class="btn-danger btn-sm sensitive" onclick="runAction('${p.name}','down')">■ Down</button>
       <button class="btn-neutral btn-sm sensitive" onclick="runAction('${p.name}','restart')">↺ Restart</button>
-      <button class="btn-neutral btn-sm sensitive" onclick="updateAdminer('${p.name}')">Update Adminer</button>
+      ${p.containers.some(c => c.name === 'adminer') ? '' : adminerButton(p)}
       <button class="btn-neutral btn-sm sensitive" onclick="updateNginx('${p.name}')">Update Nginx</button>
       <button class="btn-neutral btn-sm sensitive" onclick="runAction('${p.name}','snapshot')">💾 Snapshot</button>
       <button class="btn-neutral btn-sm" onclick="showSnapshots('${p.name}')">🕘 Restore</button>
@@ -2432,8 +2449,14 @@ function refreshAdminerImage() {
 }
 
 async function updateAdminer(project) {
-  if (blockedIfBusy()) return;
-  if (!confirm(`Recreate Adminer for ${project} with the prepared, verified image?\n\nThis briefly interrupts the database web interface. The WordPress and database containers are not restarted.`)) return;
+  if (blockedIfBusy() || adminerUpdating.has(project)) return;
+  if (!confirm(`Download, verify and apply Adminer for ${project}?\n\nOnly Adminer will briefly restart. Stopped services stay stopped until the next start.`)) return;
+  adminerUpdating.add(project);
+  const button = document.querySelector(`#top-${CSS.escape(project)} button[onclick^="updateAdminer("]`);
+  if (button) {
+    button.disabled = true;
+    button.textContent = 'Updating…';
+  }
   try {
     const response = await fetch(`${BASE}/adminer-update`, {
       method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({project}),
@@ -2442,9 +2465,14 @@ async function updateAdminer(project) {
     if (!response.ok) throw new Error(data.detail || 'Unable to update Adminer');
     const action = data.status === 'selected' ? 'selected for next start' : data.status === 'unchanged' ? 'already running' : 'applied';
     showToast(`Adminer ${data.adminer_version} ${action} · PHP ${data.php_full_version} verified`);
-    await loadProjects();
+    adminerFailed.delete(project);
   } catch (error) {
+    adminerFailed.add(project);
     showToast(error.message, true);
+  } finally {
+    adminerUpdating.delete(project);
+    delete projectSignatures[project];
+    await loadProjects();
   }
 }
 

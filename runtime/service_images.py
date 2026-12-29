@@ -13,8 +13,50 @@ from runtime_images import docker, write_atomic
 from runtime_migration import replace_env
 
 ADMINER_REFRESH_TAG = 'adminer:6'
-ADMINER_BASELINE = 'adminer:6.3.0@sha256:3a07decd833c2375ea749aa8018250c1db4859a78bd55354f797bfb591733233'
-MIN_ADMINER = (6, 3, 0)
+ADMINER_BASELINE = 'adminer:6.3.4@sha256:fddec136d213b480afcd54831b7c52bf7a6eeb95540dc6f7690a5ac381367d4a'
+MIN_ADMINER = (6, 3, 4)
+BASE_VERSION = ".".join(map(str, MIN_ADMINER))
+
+
+def version_tuple(value):
+    if isinstance(value, str) and re.fullmatch(r'\d+\.\d+\.\d+', value):
+        return tuple(map(int, value.split('.')))
+    return ()
+
+
+def adminer_target():
+    record = prepared_adminer()
+    if record['status'] == 'prepared':
+        return record
+    return {'adminer_version': BASE_VERSION, 'reference': ADMINER_BASELINE}
+
+
+def adminer_status(image, selected, php):
+    target = adminer_target()
+    version = version_tuple(image['adminer_version'])
+    desired = version_tuple(target['adminer_version'])
+    state = 'unverified'
+    if version and version[0] in (5, 6):
+        state = 'patched' if version >= MIN_ADMINER else 'vulnerable'
+    pending = image['state'] in ('stopped', 'absent') and selected == target['reference']
+    available = version < desired or (version == desired and (
+        php['status'] != 'patched' or selected != target['reference']))
+    return {
+        'adminer_security_status': state,
+        'adminer_minimum_fixed': BASE_VERSION,
+        'adminer_target_version': target['adminer_version'],
+        'adminer_update_available': available and not pending,
+        'adminer_update_pending': pending,
+    }
+
+
+def ensure_image(reference):
+    # All candidates have an immutable digest, including the release default.
+    try:
+        docker('image', 'inspect', '-f', '{{.Id}}', reference)
+    except subprocess.CalledProcessError:
+        docker('pull', reference)
+
 
 
 def state_root():
@@ -46,9 +88,9 @@ def verify_adminer(reference):
     report = image_details(reference)
     version = report['adminer_version']
     if not re.fullmatch(r'6\.\d+\.\d+', version) or tuple(map(int, version.split('.'))) < MIN_ADMINER:
-        raise RuntimeError('Prepare an official Adminer 6 update (6.3.0 or newer) first')
+        raise RuntimeError('Prepare an official Adminer 6 update (6.3.4 or newer) first')
     report['php_full_version'] = php_version(reference)
-    if status(report['php_full_version'])['status'] != 'patched':
+    if status(report['php_full_version'], adminer=True)['status'] != 'patched':
         raise RuntimeError('Adminer PHP patch status is not verified')
     return report
 
@@ -61,6 +103,8 @@ def prepared_adminer():
         record = json.loads(path.read_text())
         version = record.get('adminer_version', '')
         if not re.fullmatch(r'6\.\d+\.\d+', version) or tuple(map(int, version.split('.'))) < MIN_ADMINER:
+            return {'status': 'prepare_required'}
+        if status(record.get('php_full_version'), adminer=True)['status'] != 'patched':
             return {'status': 'prepare_required'}
         if not re.fullmatch(r'adminer@sha256:[a-f0-9]{64}', record.get('reference', '')):
             raise ValueError('Invalid Adminer reference')
@@ -83,9 +127,8 @@ def prepare_adminer():
 
 
 def new_adminer():
-    record = prepared_adminer()
-    reference = record['reference'] if record['status'] == 'prepared' else ADMINER_BASELINE
-    docker('pull', reference)
+    reference = adminer_target()['reference']
+    ensure_image(reference)
     verify_adminer(reference)
     return reference
 
@@ -93,10 +136,7 @@ def new_adminer():
 def candidate(project, service):
     if service == 'nginx':
         return json.loads((project / 'docker/php/runtime-lock.json').read_text())['images']['nginx']
-    record = prepared_adminer()
-    if record['status'] != 'prepared':
-        raise RuntimeError('Use System → Prepare Adminer update before applying it to a site')
-    return record['reference']
+    return adminer_target()['reference']
 
 
 def managed_adminer_compose(text):
@@ -145,7 +185,7 @@ def update(project: Path, service: str) -> dict:
     with (lock_root / f'spawnwp-php-switch-{project.name}.lock').open('w') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         target = candidate(project, service)
-        docker('pull', target)
+        ensure_image(target)
         report = {'php_full_version': ''}
         if service == 'adminer':
             report = verify_adminer(target)
@@ -163,7 +203,19 @@ def update(project: Path, service: str) -> dict:
         ids = compose(project, 'ps', '-aq', service).split()
         current = json.loads(docker('inspect', ids[0]))[0] if ids else None
         running = bool(current and current['State']['Running'])
-        identity = current['Image'] if current else docker('image', 'inspect', '-f', '{{.Id}}', before['services'][service]['image'])
+        if current:
+            identity = current['Image']
+        else:
+            previous_image = before['services'][service]['image']
+            if service == 'adminer':
+                managed_adminer_compose(original_compose)
+                if re.fullmatch(r'adminer:[56](?:\.\d+){0,2}(?:@sha256:[a-f0-9]{64})?', previous_image):
+                    ensure_image(previous_image)
+            identity = docker('image', 'inspect', '-f', '{{.Id}}', previous_image)
+        if service == 'adminer':
+            installed = image_details(identity)['adminer_version']
+            if version_tuple(installed) > version_tuple(report['adminer_version']):
+                raise RuntimeError('A newer Adminer is installed. Prepare a newer update in System.')
         previous = 'spawnwp-retained:' + service + '-' + identity.removeprefix('sha256:')[:12]
         docker('tag', identity, previous)
         key = 'NGINX_IMAGE_REF' if service == 'nginx' else 'ADMINER_IMAGE_REF'
@@ -205,13 +257,13 @@ def update(project: Path, service: str) -> dict:
                         write_atomic(compose_path, managed_adminer_compose(original_compose))
                     write_atomic(path, record['environment'])
                     compose(project, 'up', '-d', '--no-deps', '--no-build', '--force-recreate', service)
-                    ready(project, service, identity)
+                    ready(project, service, identity, rollback=True)
                 except Exception as rollback_error:
                     raise RuntimeError(f'Update failed ({error}); rollback also failed ({rollback_error}). Review the saved rollback record') from rollback_error
             raise
 
 
-def ready(project, service, expected=None):
+def ready(project, service, expected=None, *, rollback=False):
     cid = compose(project, 'ps', '-q', service)
     for _ in range(60):
         info = json.loads(docker('inspect', cid))[0]
@@ -229,7 +281,7 @@ def ready(project, service, expected=None):
         compose(project, 'exec', '-T', 'nginx', 'nginx', '-t')
     else:
         live = compose(project, 'exec', '-T', 'adminer', 'php', '-r', 'echo PHP_VERSION;')
-        if status(live)['status'] != 'patched':
+        if not rollback and status(live, adminer=True)['status'] != 'patched':
             raise RuntimeError('Running Adminer PHP is not verified')
         settings = config(project)['services']['adminer']
         ports = [p for p in settings.get('ports', []) if int(p['target']) == 8080]

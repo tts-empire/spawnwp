@@ -87,14 +87,14 @@ Tool downloads use tools-lock.json; Composer uses a committed lock. Build inputs
 are enumerated in scripts/lib-image.sh. Per-site INI and debugger toggles are
 excluded, so changing settings never invalidates the shared build cache.
 
-## Adminer 6 updates (SpawnWP 0.5.54)
+## Adminer 6 updates (SpawnWP 0.5.55)
 
 New sites select the verified Adminer 6 candidate prepared on the server, or the
-release-pinned Adminer 6.3.0 baseline. In System, **Prepare Adminer update** follows
+release-pinned Adminer 6.3.4 baseline. In System, **Prepare Adminer update** follows
 only the 6.x series and checks the Adminer version and the bundled PHP patch level.
 The System page shows the prepared versions. It does not change existing sites.
 
-On each site's Manage card, choose **Update Adminer**. Cockpit displays the actual
+In Manage, choose **Update Adminer** on each Adminer row, or on the card for a stopped site. No preparation in System is required. Cockpit displays the actual
 Adminer application version separately from PHP. The action is available even when
 PHP is already patched. A stopped service receives a selection for its next start;
 it is not started by the update action.

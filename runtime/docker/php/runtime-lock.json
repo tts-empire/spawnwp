@@ -2,93 +2,93 @@
   "schema": 1,
   "os": "trixie",
   "wordpress_source_commit": "c8b214cc10dae78c4a7c9e1d98ee104e0f027441",
-  "sury_core_version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
+  "sury_core_version": "1:7.4.33-44+debsuryorg13.1+1",
   "packages": {
     "amd64": {
       "php7.4-bcmath": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "2c481551116c9294bcb84cc7b1c00865b44cb0d8c5f5855831df092b97edbe16",
-        "Filename": "pool/main/p/php7.4/php7.4-bcmath_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "cf9c794fde754e9d40c2da159845d306c5189386d9a96b1a7c3846ed605560a3",
+        "Filename": "pool/main/p/php7.4/php7.4-bcmath_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-cli": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "a36d158b8b0a11125b4a65da73f409e8d64e22c9e831d502095a28f0b4b8c86d",
-        "Filename": "pool/main/p/php7.4/php7.4-cli_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "4c161cfbf615d61413fb236e7e96572f67f6fffb82534177e51a022e9c2ed689",
+        "Filename": "pool/main/p/php7.4/php7.4-cli_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-common": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "2eefefa1d2852008921b5ce7491ec1a57a0bfe6409f6382deed0be6110d0f2c9",
-        "Filename": "pool/main/p/php7.4/php7.4-common_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "4bc9ac07ab75c721d241e32550bb5b4c3420d210c2ddaba36f73d0d0500d3f86",
+        "Filename": "pool/main/p/php7.4/php7.4-common_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-curl": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "4283565ec82b72af095a840affc2bdc3d1d7356d28f3a2f00808cbfb1d2828a8",
-        "Filename": "pool/main/p/php7.4/php7.4-curl_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "820636d5834a35d2611c3ed2d9b901331ca3f94fcdb55ee4cbc865073ba8bf67",
+        "Filename": "pool/main/p/php7.4/php7.4-curl_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-dev": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "46818aa559826fa7c391cedcff0cf4f7ef0a2fb95698ddd569a7d50cd5b1cc3d",
-        "Filename": "pool/main/p/php7.4/php7.4-dev_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "176645e9c5a02daa0c328867344b23f4593c7ae8f783340bf5ddacf4f67495a8",
+        "Filename": "pool/main/p/php7.4/php7.4-dev_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-fpm": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "bc0fd2419b62d25891d13133749a89c313bd7490795a78e8aaa3be842b5b8659",
-        "Filename": "pool/main/p/php7.4/php7.4-fpm_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "f90d819f6bbd9f429e806ff0324359cf0acb37d7ed76cb611853df84258b94b5",
+        "Filename": "pool/main/p/php7.4/php7.4-fpm_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-gd": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "4bc3e44d0127526981462491f405e5ea8caa1575d48386510c27ffedccbf7751",
-        "Filename": "pool/main/p/php7.4/php7.4-gd_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "b3c13bffe26e0f27ab9546626bc352cf2b22b302922cda801f687b3d77e91062",
+        "Filename": "pool/main/p/php7.4/php7.4-gd_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-gmp": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "526e86cbd245571cc90f39c4aba343c19e630d25d7090b365e2e7504df1d0df9",
-        "Filename": "pool/main/p/php7.4/php7.4-gmp_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "b3df65af74caabe6ccbbfbf1cdc3f089d2d4117a765f250d0b9ae5a149e040bc",
+        "Filename": "pool/main/p/php7.4/php7.4-gmp_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-imagick": {
-        "Version": "3.8.1-1+0~20260621.55+debian13~1.gbpde1d95",
-        "SHA256": "82103336eee3364b9e59f1347d49b1f63571b821599122a6b076bc5aeb11ea1f",
-        "Filename": "pool/main/p/php-imagick/php7.4-imagick_3.8.1-1+0~20260621.55+debian13~1.gbpde1d95_amd64.deb"
+        "Version": "3.8.1-5+debsuryorg13.1+1",
+        "SHA256": "93ced1a103bbb400a6f24ec74f7078fb39c13a993ff177d2dd9ed4023d7a15f6",
+        "Filename": "pool/main/p/php-imagick/php7.4-imagick_3.8.1-5+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-intl": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "4f03b84c866fcaa6a26d69b5d757c4a4ede264c1d9c71a56fd427a3e290f70af",
-        "Filename": "pool/main/p/php7.4/php7.4-intl_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "5d5960325fa1b867db2d17c72d0129fd9f41ada31eb104a9a8fde294760ca6a4",
+        "Filename": "pool/main/p/php7.4/php7.4-intl_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-json": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "d7d77d8d9c91e0aa11688cb4b7752690ab36afb99e37b71655f586968cfaa7f2",
-        "Filename": "pool/main/p/php7.4/php7.4-json_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "8a3e5bae86cb7d7c84fb10ed0210d1ef877ae7f1fee3a06329ae3d59e6ac0fe8",
+        "Filename": "pool/main/p/php7.4/php7.4-json_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-mbstring": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "1f3a0491123237b5c27c765ce0096799157f504b74cb83341aa46e327612506d",
-        "Filename": "pool/main/p/php7.4/php7.4-mbstring_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "8071bdccfa154f55b8a86c4a9691b0742d78445b3d37d960f7de6ef929eaf3dd",
+        "Filename": "pool/main/p/php7.4/php7.4-mbstring_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-mysql": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "6642bfba4af9592b83e894ddba20b695d274c13e4272b31df8b7252fa20eec67",
-        "Filename": "pool/main/p/php7.4/php7.4-mysql_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "a117b4fe8c1c39a060ecb8752c9bcd9dd58d33fb2870df39273d33033a2fc11b",
+        "Filename": "pool/main/p/php7.4/php7.4-mysql_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-opcache": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "1144b4a2ed0d42ea5a96c489a045cb337dfd6786476fdc4bfeb1f1c5ff7c5bb2",
-        "Filename": "pool/main/p/php7.4/php7.4-opcache_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "fe6ae3981e4ca93e1f73f1d4647487f30aedec19140c76f96a66519bccc5dab0",
+        "Filename": "pool/main/p/php7.4/php7.4-opcache_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-redis": {
-        "Version": "6.3.0-2+0~20260711.69+debian13~1.gbpd148c3",
-        "SHA256": "795a3ee2b57d359d8922f31b85eaa7e9b58f59aca127107f3f13ce7d5ad47049",
-        "Filename": "pool/main/p/php-redis/php7.4-redis_6.3.0-2+0~20260711.69+debian13~1.gbpd148c3_amd64.deb"
+        "Version": "6.3.0-5+debsuryorg13.1+1",
+        "SHA256": "3b8d150a26839e53906fd6437a1126481467a22b2c8d0e7a010aacf824bec56e",
+        "Filename": "pool/main/p/php-redis/php7.4-redis_6.3.0-5+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-soap": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "2df999c8674f2d2373c68ea0ae2aa7865dcd06be9ecdf4e3150e462eab775246",
-        "Filename": "pool/main/p/php7.4/php7.4-soap_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "d1f7822d0a6c212f9207601d900cf3cca40c0c0c476af71b4e1b6b29c896aa91",
+        "Filename": "pool/main/p/php7.4/php7.4-soap_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-sqlite3": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "db8565987a85848a9d48b151079eded641cc1e39a89c4686bdec38da3385eaf3",
-        "Filename": "pool/main/p/php7.4/php7.4-sqlite3_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "d715f82777d2dd727f6d01ca9c76f4e251dc508ca49f643b017ddff0e4d09336",
+        "Filename": "pool/main/p/php7.4/php7.4-sqlite3_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-xdebug": {
         "Version": "1:3.1.6-2+0~20260712.9+debian13~1.gbp7a343a",
@@ -96,111 +96,111 @@
         "Filename": "pool/main/x/xdebug-3-1/php7.4-xdebug_3.1.6-2+0~20260712.9+debian13~1.gbp7a343a_amd64.deb"
       },
       "php7.4-xml": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "3e5d95ba16eb49cbdc4459b4253e14080df2fb9b565b03047f092fc1827ed0e9",
-        "Filename": "pool/main/p/php7.4/php7.4-xml_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "40aca1ea93fab5f87a1c78e708daee7b6b50dbcce507306fe8d2951bee74e169",
+        "Filename": "pool/main/p/php7.4/php7.4-xml_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-zip": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "766b18ec809506afd9bd04d554a66e0da3aaae92a64cd59098c130a5523c8081",
-        "Filename": "pool/main/p/php7.4/php7.4-zip_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "3878177683a7b52dcb56c328fa4d29290c2c34b5c8b2e9bbe43953ef96249faa",
+        "Filename": "pool/main/p/php7.4/php7.4-zip_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-igbinary": {
-        "Version": "3.2.16-6+0~20260709.60+debian13~1.gbp1eff65",
-        "SHA256": "c8a988b60c5161cf0ff15d95f17818a39c32a5cee5886c98abf56fa76da2fc20",
-        "Filename": "pool/main/p/php-igbinary/php7.4-igbinary_3.2.16-6+0~20260709.60+debian13~1.gbp1eff65_amd64.deb"
+        "Version": "3.2.16-8+debsuryorg13.1+1",
+        "SHA256": "e95e2271116f3a1734107ca2f898e7185a225a18b8d33be8ec6328c0e59e22ae",
+        "Filename": "pool/main/p/php-igbinary/php7.4-igbinary_3.2.16-8+debsuryorg13.1+1_amd64.deb"
       },
       "php7.4-readline": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "79ea6ef9b504433ec842c88250f690d4c1964d205f423de624578efc0ad2a1f3",
-        "Filename": "pool/main/p/php7.4/php7.4-readline_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_amd64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "ee65f2848ef6e0594272c81f66fc6d2daaed4d2f6919eb6968fad4f7325fd1ea",
+        "Filename": "pool/main/p/php7.4/php7.4-readline_7.4.33-44+debsuryorg13.1+1_amd64.deb"
       }
     },
     "arm64": {
       "php7.4-bcmath": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "e4dbcd42ad9f02036d8e8b94cd43500d20d063832ea218d2b242cb6970c79898",
-        "Filename": "pool/main/p/php7.4/php7.4-bcmath_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "5df03b65d3c7ae9767df2e013fc54e6141f33bf5922bed4ed343d30b85b3d78c",
+        "Filename": "pool/main/p/php7.4/php7.4-bcmath_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-cli": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "a49c4472b1b2aa94226daaad7e2b3552e4a3b1a1d4f937b95e03357ae88abc09",
-        "Filename": "pool/main/p/php7.4/php7.4-cli_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "d783c1a5b18415b0c9a150ea1b8549e7578f88198dc83660511fada73ce87224",
+        "Filename": "pool/main/p/php7.4/php7.4-cli_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-common": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "3ee4645b2799d20cdb893d5a559ae9d3f6d5b7a93307403359fc07e5bd006f6f",
-        "Filename": "pool/main/p/php7.4/php7.4-common_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "1150edf46f6bc20a6ae88f437d6cb9598e9a758de77d08eb6d417385800968e9",
+        "Filename": "pool/main/p/php7.4/php7.4-common_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-curl": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "4a5be91dd0b62e0b8b17a6feda5ed0fdbcc9ffc1343ae551722f91fbab65ea0e",
-        "Filename": "pool/main/p/php7.4/php7.4-curl_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "fbdb074dd27550324193306b8e0f2fc35a232bea4d4ce00cd5f994442126e57f",
+        "Filename": "pool/main/p/php7.4/php7.4-curl_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-dev": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "f810f7b6c6384515ae5872509e0f5298887e19d52642a3b0cbed98aff1512894",
-        "Filename": "pool/main/p/php7.4/php7.4-dev_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "5b3dbad9d41739a6fd398aecbe89ba172da38ef5e4197f9d2028798ec273f395",
+        "Filename": "pool/main/p/php7.4/php7.4-dev_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-fpm": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "02b02a64edac6cb0d3d4fb88148ffa98482fe91c5aa8bb26b0e082127a634d9d",
-        "Filename": "pool/main/p/php7.4/php7.4-fpm_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "5fa00cc2e221fedb33d46e9bf7f5bcc8edee31f5a8203f94866ac0af4ebd7e75",
+        "Filename": "pool/main/p/php7.4/php7.4-fpm_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-gd": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "bb91c274c7de40038de30753142338a0629361c2413817e4b5e450c0eed84353",
-        "Filename": "pool/main/p/php7.4/php7.4-gd_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "ceb2138d4b2c86763387ac72f0dd620d4270babf0a30f9f30591191f688ee1a1",
+        "Filename": "pool/main/p/php7.4/php7.4-gd_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-gmp": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "f74213e589966db6f34b27c37f94c2f6a23d901e4c061b4dffdc61637e8c5b2a",
-        "Filename": "pool/main/p/php7.4/php7.4-gmp_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "3711c97dcc8aa390827625cc60922903ee0685877c5dad0469cf3c5b725f8c33",
+        "Filename": "pool/main/p/php7.4/php7.4-gmp_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-imagick": {
-        "Version": "3.8.1-1+0~20260621.55+debian13~1.gbpde1d95",
-        "SHA256": "65b5c6cae37938208da0ef0be7da6a61debf70c191f71e5233eeaaf04b27b1ab",
-        "Filename": "pool/main/p/php-imagick/php7.4-imagick_3.8.1-1+0~20260621.55+debian13~1.gbpde1d95_arm64.deb"
+        "Version": "3.8.1-5+debsuryorg13.1+1",
+        "SHA256": "97daac1aeaceefd178443fd04d8d31c965657c0f14c98fbe4bcafd78004fd2eb",
+        "Filename": "pool/main/p/php-imagick/php7.4-imagick_3.8.1-5+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-intl": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "5d739a997f63e1a8c7eb1058b31b8bf003efeacbe238f48f27d181413ac78458",
-        "Filename": "pool/main/p/php7.4/php7.4-intl_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "805d553eae1e373c3ac3881d18a330502d40719b8f84881e3a7d2a7f3fc6af9d",
+        "Filename": "pool/main/p/php7.4/php7.4-intl_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-json": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "abb4de98ed5053e8f6921e96e72c0048e6e29c238b6c54124ec91b054b3636bb",
-        "Filename": "pool/main/p/php7.4/php7.4-json_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "777962606da804476736be0aec630429dc10737db5948b7903d9504fe8540f14",
+        "Filename": "pool/main/p/php7.4/php7.4-json_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-mbstring": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "4c5258d974c8d7c92c90340e7ea524a25f0eeb3fc9a7d9eda34fc8e3153a0b3a",
-        "Filename": "pool/main/p/php7.4/php7.4-mbstring_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "36256dac392bb9c04bb1944368db0ca4de8498c3483ca742839d092973248ba0",
+        "Filename": "pool/main/p/php7.4/php7.4-mbstring_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-mysql": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "f0b7a96a0e6330202db45a83b4e8c58dded6b467c75a597c90e6a08dbc14ce4c",
-        "Filename": "pool/main/p/php7.4/php7.4-mysql_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "19704313481380fcc5c51137ae45b36933a12b3446ee4ea5b82b491c216672c7",
+        "Filename": "pool/main/p/php7.4/php7.4-mysql_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-opcache": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "de83368311145221d2d045471899eba590256828d0f45d695193b42f9ff25d93",
-        "Filename": "pool/main/p/php7.4/php7.4-opcache_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "3489e14c72a5ffe7ca239312c061ca6665747bc156432a837fad49b08f70219d",
+        "Filename": "pool/main/p/php7.4/php7.4-opcache_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-redis": {
-        "Version": "6.3.0-2+0~20260711.69+debian13~1.gbpd148c3",
-        "SHA256": "ac06fcf810d954a42402a2857fdd32e2b9b9db67620303c15cc7f52e1ed14aae",
-        "Filename": "pool/main/p/php-redis/php7.4-redis_6.3.0-2+0~20260711.69+debian13~1.gbpd148c3_arm64.deb"
+        "Version": "6.3.0-5+debsuryorg13.1+1",
+        "SHA256": "bb84b7d61cba173414a6dedc9a74323daf0c994cdddbaef85db916f80f52caf0",
+        "Filename": "pool/main/p/php-redis/php7.4-redis_6.3.0-5+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-soap": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "95d3a19ce4d499812808476d90f5954a10f569d79f0b6aa2fe74abe688ccc475",
-        "Filename": "pool/main/p/php7.4/php7.4-soap_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "c21bb883960aeb86c216c8e499ac50f35b43c7cc1f316524aef424f1abdd1f80",
+        "Filename": "pool/main/p/php7.4/php7.4-soap_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-sqlite3": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "a42ac21c6cdcf72a3f34344752d8f4995b4b2709ff103e2fd93b3580dd2b9c25",
-        "Filename": "pool/main/p/php7.4/php7.4-sqlite3_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "4b152195962bfaac5c45c19818894dec046c7add444d8b3f985ee3cc084f569d",
+        "Filename": "pool/main/p/php7.4/php7.4-sqlite3_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-xdebug": {
         "Version": "1:3.1.6-2+0~20260712.9+debian13~1.gbp7a343a",
@@ -208,24 +208,24 @@
         "Filename": "pool/main/x/xdebug-3-1/php7.4-xdebug_3.1.6-2+0~20260712.9+debian13~1.gbp7a343a_arm64.deb"
       },
       "php7.4-xml": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "6abfc571835d48bf6cd4607b1c30733ce04ee056979b11d4c7d35bb57b4aff9a",
-        "Filename": "pool/main/p/php7.4/php7.4-xml_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "d814b19c04955e5d01c2eb5a8c0861f602621c25e83fc640cf8e52df235fcf60",
+        "Filename": "pool/main/p/php7.4/php7.4-xml_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-zip": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "f40d9acda3f3e2e244461c4e943d1d91aa9e8f34722e8cf53b018404c8cb5de5",
-        "Filename": "pool/main/p/php7.4/php7.4-zip_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "e0c1b780cdb7dd09497cf8b7c6b7091168b5189520eb69ef13ae7f68796a2c58",
+        "Filename": "pool/main/p/php7.4/php7.4-zip_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-igbinary": {
-        "Version": "3.2.16-6+0~20260709.60+debian13~1.gbp1eff65",
-        "SHA256": "40ba5dd781291ce5e24885ff285bdf08556898eb733e28352985b4104a779cfd",
-        "Filename": "pool/main/p/php-igbinary/php7.4-igbinary_3.2.16-6+0~20260709.60+debian13~1.gbp1eff65_arm64.deb"
+        "Version": "3.2.16-8+debsuryorg13.1+1",
+        "SHA256": "f59ec8a3fce863c2916d53fdf6a57860abdc95e3c5b53ddce9c8b345ba69a0c6",
+        "Filename": "pool/main/p/php-igbinary/php7.4-igbinary_3.2.16-8+debsuryorg13.1+1_arm64.deb"
       },
       "php7.4-readline": {
-        "Version": "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428",
-        "SHA256": "9e1d76022fb483e4b21e4ac5f0864640ac2263cf04664462b9b5839052063a8f",
-        "Filename": "pool/main/p/php7.4/php7.4-readline_7.4.33-31+0~20261021.121+debian13~1.gbpe9c428_arm64.deb"
+        "Version": "1:7.4.33-44+debsuryorg13.1+1",
+        "SHA256": "f29b4888e27a5c201c031e24fc364acbc9725665b85435610506d936f20a2863",
+        "Filename": "pool/main/p/php7.4/php7.4-readline_7.4.33-44+debsuryorg13.1+1_arm64.deb"
       }
     }
   },

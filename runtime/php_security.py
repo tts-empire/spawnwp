@@ -11,7 +11,7 @@ VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 POLICY = "trixie-2026-12-17"
 LEGACY_POLICY = "trixie-2026-10-24"
 OLD_POLICY = "php2shell-2026-10-21"
-SURY_VERSION = "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428"
+SURY_VERSION = "1:7.4.33-44+debsuryorg13.1+1"
 CVES = ("CVE-2026-109618", "CVE-2026-109619")
 # These commands only read package metadata and checksums, even on a live container.
 PROBE = r'''

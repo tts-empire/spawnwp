@@ -203,7 +203,15 @@ def update(project: Path, service: str) -> dict:
         ids = compose(project, 'ps', '-aq', service).split()
         current = json.loads(docker('inspect', ids[0]))[0] if ids else None
         running = bool(current and current['State']['Running'])
-        identity = current['Image'] if current else docker('image', 'inspect', '-f', '{{.Id}}', before['services'][service]['image'])
+        if current:
+            identity = current['Image']
+        else:
+            previous_image = before['services'][service]['image']
+            if service == 'adminer':
+                managed_adminer_compose(original_compose)
+                if re.fullmatch(r'adminer:[56](?:\.\d+){0,2}(?:@sha256:[a-f0-9]{64})?', previous_image):
+                    ensure_image(previous_image)
+            identity = docker('image', 'inspect', '-f', '{{.Id}}', previous_image)
         if service == 'adminer':
             installed = image_details(identity)['adminer_version']
             if version_tuple(installed) > version_tuple(report['adminer_version']):

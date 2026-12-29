@@ -142,6 +142,14 @@ def main():
         Path(root/'image-state').mkdir()
         (root/'image-state/adminer.json').write_text(json.dumps({'reference':OLD,'php_full_version':'8.4.27'}))
         check('stale preparation falls back to release', images.candidate(root,'adminer') == images.ADMINER_BASELINE)
+        # Exercise the actual button path with no valid preparation.
+        direct = images.update(root, 'adminer')
+        check('release default works without preparation', direct['adminer_version'] == '6.3.4')
+        previous = 'adminer:6.3.0@sha256:3a07decd833c2375ea749aa8018250c1db4859a78bd55354f797bfb591733233'
+        env = (root/'.env').read_text()
+        images.write_atomic(root/'.env', images.replace_env(env, 'ADMINER_IMAGE_REF', previous))
+        call('up','-d','--no-deps','--force-recreate','--wait','adminer')
+        check('previous release baseline', images.image_details(info('adminer')['Image'])['adminer_version'] == '6.3.0')
         # Production preparation follows series 6; release acceptance fixes the baseline tag.
         with mock.patch.object(images,'ADMINER_REFRESH_TAG','adminer:6.3.4'):
             prepared=images.prepare_adminer()

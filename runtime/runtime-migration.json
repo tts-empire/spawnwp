@@ -12,7 +12,8 @@
     ],
     "compose.yaml": [
       "1b71fe04d8c9b1fc985bb399e905468178dd8aabb4b37a979da9128a435d9b8f",
-      "5cbf97d15269345da012cb5cf35513b3d8113e2b454d090b1ff86623148ed490"
+      "5cbf97d15269345da012cb5cf35513b3d8113e2b454d090b1ff86623148ed490",
+      "6d71c453930fb6a690bfa5b4bb5a9762810bde4e41a2705f958d7c1eced7690d"
     ],
     "docker/php/Dockerfile": [
       "acf52e769222e4699441d064aafd95c3059e3fad11e2537620cdcef051944cb0",
@@ -117,7 +118,8 @@
       "e092b306af795a2eee31a0ddbcf108858d1b1e1da9412867ed9f57d4c51b2e1b"
     ],
     "service_images.py": [
-      "64b145be1556ce2bbd3e959d2e910972df1977f984dc306ccae751d84811bf6e"
+      "64b145be1556ce2bbd3e959d2e910972df1977f984dc306ccae751d84811bf6e",
+      "6461e7c236e32e609b67b5bbfea26b2e5851acdddcd4d7f4a9947a1b0519a2f5"
     ],
     "scripts/prepare-image.py": [
       "84f99cec4c0e89c5e7c85fcd74d638246bc019e63d6b6fe6ac72120d42360e3e"

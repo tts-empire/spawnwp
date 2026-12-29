@@ -15,7 +15,7 @@ ARG SPAWNWP_CONTEXT_HASH=dev
 # Reject floating PHP base tags that have not yet picked up the php2shell fixes.
 # PHP 7.4 remains available for explicitly acknowledged LAB use.
 RUN if [ "$PHP_VERSION" != "7.4" ]; then \
-      php -r '$v=PHP_VERSION; $min=["8.2"=>"8.2.35","8.3"=>"8.3.36","8.4"=>"8.4.27","8.5"=>"8.5.12"][$argv[1]]??null; if (!$min || version_compare($v,$min,"<")) { fwrite(STDERR,"SpawnWP security check failed: PHP ".$v." is below the fixed release floor for ".$argv[1].". Refresh the base image and rebuild.\\n"); exit(1); }' "$PHP_VERSION"; \
+      php -r '$v=PHP_VERSION; $min=["8.2"=>"8.2.37","8.3"=>"8.3.38","8.4"=>"8.4.29","8.5"=>"8.5.14"][$argv[1]]??null; if (!$min || version_compare($v,$min,"<")) { fwrite(STDERR,"SpawnWP security check failed: PHP ".$v." is below the fixed release floor for ".$argv[1].". Refresh the base image and rebuild.\\n"); exit(1); }' "$PHP_VERSION"; \
     fi
 
 # FTP/FTPS: WordPress reported "ftp and ftps are not available" because ext/ftp was
@@ -107,4 +107,4 @@ LABEL org.spawnwp.context-hash=$SPAWNWP_CONTEXT_HASH \
       org.spawnwp.php-version-file=/usr/local/share/spawnwp/php-version \
       org.spawnwp.base-image=$PHP_BASE_IMAGE \
       org.spawnwp.runtime-provider=official \
-      org.spawnwp.php-security-policy=trixie-2026-10-24
+      org.spawnwp.php-security-policy=trixie-2026-12-17

@@ -4,6 +4,12 @@ description: Review SpawnWP release history, product changes, fixes and compatib
 
 # Changelog
 
+## 0.5.55
+
+- Upgrade WordPress PHP images to 8.2.37, 8.3.38, 8.4.29 and 8.5.14.
+- Pin Adminer 6.3.4 with PHP 8.6.1. Choose **Update Adminer** per site in Manage.
+  Existing sites keep their selected images until explicitly updated.
+
 ## 0.5.54
 
 - **Adminer 6.3.0.** New sites use a verified Adminer 6 image. System prepares subsequent

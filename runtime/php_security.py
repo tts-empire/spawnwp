@@ -1,4 +1,4 @@
-"""Runtime provenance for PHP2Shell; EOL status is independent of these two fixes."""
+"""Runtime security floors and evidence for legacy PHP2Shell backports."""
 from __future__ import annotations
 
 import json
@@ -6,9 +6,10 @@ import re
 import subprocess
 import sys
 
-PATCHED = {"8.2": (8, 2, 35), "8.3": (8, 3, 36), "8.4": (8, 4, 27), "8.5": (8, 5, 12)}
+PATCHED = {"8.2": (8, 2, 37), "8.3": (8, 3, 38), "8.4": (8, 4, 29), "8.5": (8, 5, 14)}
 VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
-POLICY = "trixie-2026-10-24"
+POLICY = "trixie-2026-12-17"
+LEGACY_POLICY = "trixie-2026-10-24"
 OLD_POLICY = "php2shell-2026-10-21"
 SURY_VERSION = "1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428"
 CVES = ("CVE-2026-109618", "CVE-2026-109619")
@@ -54,7 +55,7 @@ echo json_encode($r,JSON_THROW_ON_ERROR);
 '''
 
 
-def status(version: str | None) -> dict:
+def status(version: str | None, *, adminer=False) -> dict:
     if not version:
         return {"status":"unverified", "php_full_version":"unknown", "minimum_fixed":"unknown"}
     match = VERSION_RE.fullmatch(version.strip())
@@ -62,6 +63,8 @@ def status(version: str | None) -> dict:
         return {"status":"unverified", "php_full_version":version, "minimum_fixed":"unknown"}
     parsed = tuple(map(int, match.groups()))
     minimum = PATCHED.get(f"{parsed[0]}.{parsed[1]}")
+    if adminer and parsed[:2] == (8, 6):
+        minimum = (8, 6, 1)
     if minimum is None:
         return {"status":"vulnerable", "php_full_version":version, "minimum_fixed":"vendor backport verification required"}
     return {"status":"patched" if parsed>=minimum else "vulnerable",
@@ -74,14 +77,14 @@ def assess(probe: dict, policy: str, series: str) -> dict:
     report["legacy"] = legacy
     if legacy:
         packages = probe.get("core_packages", {})
-        valid = (policy == POLICY and series == "7.4" and probe.get("os_id") == "debian"
+        valid = (policy == LEGACY_POLICY and series == "7.4" and probe.get("os_id") == "debian"
                  and probe.get("os_version") == "13" and probe.get("binary_integrity") is True
                  and {"php7.4-cli", "php7.4-fpm", "php7.4-common"}.issubset(packages)
                  and all(v == SURY_VERSION for v in packages.values())
                  and re.match(r"^7\.4\.33(?:$|-)", probe.get("php_full_version", "")))
         report["status"] = "patched" if valid else "unverified"
         report["minimum_fixed"] = SURY_VERSION
-    elif policy not in {POLICY, OLD_POLICY} or series != probe.get("php_series"):
+    elif policy not in {POLICY, LEGACY_POLICY, OLD_POLICY} or series != probe.get("php_series"):
         report["status"] = "unverified"
     report["cve_fixes"] = {cve: report["status"] for cve in CVES}
     return report

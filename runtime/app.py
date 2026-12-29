@@ -581,11 +581,11 @@ def list_projects():
                     cwd=proj, capture_output=True, text=True, timeout=10,
                 )
                 if runtime.returncode == 0:
-                    adminer_security = php_security_status(runtime.stdout.strip())
+                    adminer_security = php_security_status(runtime.stdout.strip(), adminer=True)
             except (OSError, subprocess.TimeoutExpired):
                 adminer_security = php_security_status(None)
 
-        from service_images import running_adminer
+        from service_images import running_adminer, adminer_status
         adminer_image = running_adminer(proj)
 
         # Mailpit web UI path, served on the cockpit subdomain (same origin as
@@ -632,6 +632,7 @@ def list_projects():
             "php_runtime_provider": php_security.get("runtime_provider", "unknown"),
             "php_package_version": php_security.get("runtime_package_version", ""),
             "php_cve_fixes": php_security.get("cve_fixes", {}),
+            **adminer_status(adminer_image, env.get("ADMINER_IMAGE_REF"), adminer_security),
             "adminer_version": adminer_image["adminer_version"],
             "adminer_image_id": adminer_image["image_id"],
             "adminer_state": adminer_image["state"],

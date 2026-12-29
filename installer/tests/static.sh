@@ -56,8 +56,8 @@ grep -q 'php_security.py' "$ROOT/updater/managed-files.json"
 # OpenSSL headers plus an explicit opt-in whose flag was renamed in PHP 8.4 —
 # a refactor that drops any of these silently breaks FTPS again.
 grep -q 'libssl-dev' "$ROOT/runtime/docker/php/Dockerfile"
-grep -q '8.4.27' "$ROOT/runtime/docker/php/Dockerfile"
-grep -q 'trixie-2026-10-24' "$ROOT/runtime/docker/php/Dockerfile"
+grep -q '8.4.29' "$ROOT/runtime/docker/php/Dockerfile"
+grep -q 'trixie-2026-12-17' "$ROOT/runtime/docker/php/Dockerfile"
 grep -q 'org.spawnwp.php-security-policy' "$ROOT/runtime/docker/php/Dockerfile"
 grep -q -- '--with-ftp-ssl' "$ROOT/runtime/docker/php/Dockerfile"
 grep -q -- '--with-openssl-dir' "$ROOT/runtime/docker/php/Dockerfile"

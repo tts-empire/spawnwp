@@ -23,7 +23,7 @@ PHP_IMAGE_REPO=wp-dev-php
 # input, so a custom PHP setting must not force an image rebuild.
 # installer/tests/static.sh asserts this list covers every COPY in the Dockerfile.
 SPAWNWP_IMAGE_INPUTS=(Dockerfile Dockerfile.legacy UPSTREAM-NOTICES.md build-pcntl.sh docker-entrypoint.sh fpm-healthcheck fpm-legacy.conf install-legacy.sh install-tools.sh opcache.ini php-fpm-legacy php.ini phpstan-wp.neon runtime-lock.json seed-wordpress.sh sury-archive-keyring.gpg sury-downloads-amd64.txt sury-downloads-arm64.txt sury-packages.txt tooling-composer.json tooling-composer.lock tools-lock.json wp-config-docker.php xdebug-default.ini)
-SPAWNWP_PHP_SECURITY_POLICY=trixie-2026-10-24
+SPAWNWP_PHP_SECURITY_POLICY=trixie-2026-12-17
 
 # "" for latest/unset, "-wp<version>" for a pinned WordPress. Anything that is not
 # a plain dotted version is treated as latest rather than smuggled into a tag.

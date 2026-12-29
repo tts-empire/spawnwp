@@ -231,15 +231,15 @@
   },
   "images": {
     "legacy": "debian:trixie-slim@sha256:62bd423aeee912639ca8ee681c2b762cb3e25137e0a92b20be455898a9f034ad",
-    "8.2": "wordpress:php8.2-fpm@sha256:5eaa8d6476c800b71d6d6d1e4b26fac781b80a1204ac4d21488e0b61e3638443",
-    "8.3": "wordpress:php8.3-fpm@sha256:788d6b34cb89997483ff2a08e2e04d1df28ce284ca046cd7990b0be10828c5b9",
-    "8.4": "wordpress:php8.4-fpm@sha256:41fcfa8617e811e41516783bda46046f0945d94d547f346617bbea5e189b30bc",
-    "8.5": "wordpress:php8.5-fpm@sha256:cab80f4ea62719ac35c3c4d58d984b00761a64ac1c2efe2041e55897ee1bd0a2",
+    "8.2": "wordpress:php8.2-fpm@sha256:66cdab247147c2fa0c978453aa4f9f6ea58fe70eb2a27d792e4c0cb0d9e4b594",
+    "8.3": "wordpress:php8.3-fpm@sha256:ac9f7f5b84758ce643e229e1ba76e736c36d8d91bfc52b3aa5600133494102f7",
+    "8.4": "wordpress:php8.4-fpm@sha256:28c1a0c9f1cb75cd584f10d6cfea73bce96fcdcd806612e05a142735eee84482",
+    "8.5": "wordpress:php8.5-fpm@sha256:f954eadd2f5254aff80b6a1e47664178ca7221eb72f95c8389e083b6ede4cb03",
     "nginx": "nginx:1.30.6-alpine3.24@sha256:47928bf67eb62a1863cb08d9ecb52d3e704304ba614eaee17884204677702951",
     "redis": "redis:7.4.11-alpine@sha256:57e4255cc971b1c8d6f8a6ca283ac01bc3ecdd914273ef6bfaede87aaecd6541",
     "mariadb": "mariadb:10.11@sha256:5a5c675881ef3fd1c1da9b0a3bfd6ee82edbe39cd9e32e06be18034c37235e0e",
     "mailpit": "axllent/mailpit@sha256:37a38e48e9338cd7e89dfeb487f37b02ebfcd9cb23111bed2d345e79d37d6dd6",
-    "adminer": "adminer:5@sha256:87f9aeeef91638f5bc150bb6490a4fd85d071f458f38dcc8171a640e1751d29b"
+    "adminer": "adminer:6.3.4@sha256:fddec136d213b480afcd54831b7c52bf7a6eeb95540dc6f7690a5ac381367d4a"
   },
   "sury_key_fingerprint": "15058500A0235D97F5D10063B188E2B695BD4743",
   "sury_key_sha256": "b486fd5488185c4c46467960fa69c53d5085fec492cf76b9eaf3db33561c9d7c"
